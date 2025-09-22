@@ -1,0 +1,18 @@
+:host { display: flex; justify-content: center; background-color: #eee; padding: 20px; }
+.danfe-container { width: 800px; background: white; border: 1px solid #000; padding: 10px; font-family: 'Courier New', Courier, monospace; font-size: 12px; }
+.danfe-header { display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 10px; }
+.issuer-info, .danfe-title, .nf-details { border: 1px solid #000; padding: 5px; }
+.danfe-title { text-align: center; }
+h1, h2 { margin: 0; }
+p { margin: 2px 0; }
+.barcode { font-size: 10px; word-break: break-all; }
+.danfe-section { border: 1px solid #000; margin-top: 10px; }
+.section-title { font-weight: bold; background-color: #f2f2f2; padding: 2px 5px; border-bottom: 1px solid #000; }
+.field-group { display: flex; }
+.field { padding: 5px; flex-grow: 1; }
+.field label { font-size: 10px; display: block; color: #555; }
+.items-table { width: 100%; border-collapse: collapse; }
+.items-table th, .items-table td { border: 1px solid #000; padding: 3px 5px; text-align: left; }
+.items-table thead { font-weight: bold; background-color: #f2f2f2; }
+.totals { display: flex; justify-content: flex-end; }
+.totals .field { border-left: 1px solid #000; text-align: right; }

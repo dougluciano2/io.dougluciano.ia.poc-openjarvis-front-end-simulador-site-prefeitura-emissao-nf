@@ -1,0 +1,71 @@
+<div class="danfe-container" *ngIf="invoiceData">
+  <header class="danfe-header">
+    <div class="issuer-info">
+      <h2>{{ invoiceData.header.issuerId }}</h2> <p>Rua da Poesia, 123</p>
+      <p>Maringá - PR</p>
+    </div>
+    <div class="danfe-title">
+      <h1>DANFE</h1>
+      <p>Documento Auxiliar da Nota Fiscal Eletrônica</p>
+    </div>
+    <div class="nf-details">
+      <p><strong>NF-e Nº:</strong> {{ invoiceData.header.number }}</p>
+      <p><strong>SÉRIE:</strong> {{ invoiceData.header.series }}</p>
+      <p><strong>CHAVE DE ACESSO (Simulada)</strong></p>
+      <p class="barcode">1234 5678 9012 3456 7890 1234 5678 9012 3456 7890</p>
+    </div>
+  </header>
+
+  <section class="danfe-section">
+    <div class="section-title">DESTINATÁRIO / REMETENTE</div>
+    <div class="field-group">
+      <div class="field">
+        <label>NOME / RAZÃO SOCIAL</label>
+        <p>{{ invoiceData.header.customerId }}</p> </div>
+      <div class="field">
+        <label>DATA DE EMISSÃO</label>
+        <p>{{ invoiceData.header.issueDate }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="danfe-section">
+    <div class="section-title">DADOS DOS PRODUTOS / SERVIÇOS</div>
+    <table class="items-table">
+      <thead>
+        <tr>
+          <th>CÓD. PROD.</th>
+          <th>DESCRIÇÃO DO PRODUTO / SERVIÇO</th>
+          <th>QTD.</th>
+          <th>UN</th>
+          <th>VALOR UNIT.</th>
+          <th>VALOR TOTAL</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of invoiceData.items">
+          <td>{{ item.productId }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>UN</td>
+          <td>{{ item.unitPrice.toFixed(2) }}</td>
+          <td>{{ (item.quantity * item.unitPrice).toFixed(2) }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="danfe-section">
+      <div class="section-title">CÁLCULO DO IMPOSTO</div>
+      <div class="totals">
+          <div class="field">
+              <label>VALOR TOTAL DOS PRODUTOS</label>
+              <p>R$ {{ invoiceData.total.toFixed(2) }}</p>
+          </div>
+          <div class="field">
+              <label>VALOR TOTAL DA NOTA</label>
+              <p>R$ {{ invoiceData.total.toFixed(2) }}</p>
+          </div>
+      </div>
+  </section>
+</div>
